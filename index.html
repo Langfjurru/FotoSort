@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FotoSort | Lokal bildeorganisering</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f4;--paper:#fff;--ink:#18323e;--muted:#536973;--line:#d6e0e4;--accent:#126b62;--accent2:#0e554e;--soft:#e4f2ed;--warn:#875b17;--shadow:0 8px 30px #18323e0b}html[data-theme=dark]{color-scheme:dark;--bg:#101c23;--paper:#192a33;--ink:#e8f2f5;--muted:#adc0c8;--line:#38505c;--accent:#7ed7bb;--accent2:#a3e6d1;--soft:#203e3b;--warn:#ffd18a;--shadow:none}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:var(--paper);color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:white;border-color:var(--accent)}html[data-theme=dark] button.primary{color:#102a24}button.primary:hover:not(:disabled){background:var(--accent2);color:white}html[data-theme=dark] button.primary:hover:not(:disabled){color:#102a24}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:var(--paper);border-bottom:1px solid var(--line)}.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--paper)}.brand strong{font-size:22px;letter-spacing:-.7px;display:block;line-height:1.1}.brand small{color:var(--muted);font-size:12px}.tools{display:flex;gap:8px}.tools button{padding:7px 11px;font-size:13px}main{max-width:1180px;padding:28px 24px 48px;margin:auto}.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:22px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(27px,4vw,42px);line-height:1.12;letter-spacing:-1.4px;margin:7px 0 8px}h2{font-size:19px;letter-spacing:-.4px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}p{margin:0 0 10px}.muted,small{color:var(--muted)}.privacy{background:var(--soft);color:var(--accent);font-weight:650;border-radius:12px;padding:12px 16px;white-space:nowrap;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:18px;align-items:start}.stack{display:grid;gap:18px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0}.step{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;margin-right:7px}.drop{border:2px dashed var(--line);border-radius:12px;padding:24px 10px;text-align:center;background:var(--bg);transition:.15s}.drop.drag{border-color:var(--accent);background:var(--soft)}.drop svg{color:var(--accent)}.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.drop .buttons{justify-content:center;margin:13px 0 8px}.small{font-size:12px}.statusline{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.field{margin:12px 0}.field>label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}select{width:100%;min-width:0}.checks{display:grid;gap:10px;margin:13px 0}.check{display:flex;align-items:flex-start;gap:9px}.check input{width:17px;height:17px;accent-color:var(--accent);flex:none;margin-top:3px}.check span{min-width:0}.check small{display:block;font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two input{width:100%}.rule{border-top:1px solid var(--line);margin:15px 0}.wide{width:100%}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}.metric{background:var(--bg);border-radius:10px;padding:11px;min-width:0}.metric strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.5px;overflow-wrap:anywhere}.metric small{font-size:11px}.empty{text-align:center;padding:35px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:11px}.empty svg{display:block;margin:0 auto 12px;color:var(--accent)}progress{width:100%;height:10px;accent-color:var(--accent);display:block;margin:9px 0}#status{min-height:22px;overflow-wrap:anywhere;color:var(--muted)}#status.error{color:var(--warn);font-weight:650}.tree{background:var(--bg);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;overflow-wrap:anywhere}.tree div{margin:3px 0}.tree details{margin:3px 0}.tree summary{cursor:pointer;font-weight:650}.tree .file{color:var(--muted);padding-left:15px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px;margin:10px 0}.tile{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0;text-align:left;padding:0;font-weight:400}.thumb{width:100%;height:92px;object-fit:cover;background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:12px}.tile .desc{padding:7px;font-size:11px;overflow-wrap:anywhere}.tile strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.tag{font-size:10px;background:var(--soft);color:var(--accent);border-radius:4px;padding:2px 5px;display:inline-block;margin-top:3px}.warn{color:var(--warn)}.exportrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;padding:9px;background:var(--bg);border-radius:9px}.exportrow a{color:var(--accent);font-weight:700}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}.help summary{cursor:pointer;font-weight:700}.help p{margin:9px 0;font-size:13px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}dialog{border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);max-width:min(580px,92vw);width:100%;padding:20px}dialog::backdrop{background:#07151aaa}dialog img{max-height:42vh;max-width:100%;display:block;margin:0 auto 12px;object-fit:contain}dl{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:6px 10px;font-size:13px;overflow-wrap:anywhere}dt{color:var(--muted)}dd{margin:0}.hidden,[hidden]{display:none!important}.navline{display:flex;justify-content:space-between;align-items:center;gap:6px}.navline button{padding:6px 9px;font-size:12px}#filter{max-width:210px;font-size:12px;padding:7px}#results h3{margin-top:15px}.note{border-left:3px solid var(--accent);padding-left:10px;margin-top:12px;font-size:12px;color:var(--muted)}@media(max-width:790px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.privacy{white-space:normal}.top{padding:13px 16px}main{padding:20px 14px 30px}.panel{padding:16px}.metrics{gap:5px}.metric{padding:8px}.metric strong{font-size:20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5M8 8h.01M7 2h12"/></svg></div><div><strong>FotoSort</strong><small>v1.0.0 · <span data-i="local">Lokal bildeorganisering</span></small></div></div><div class="tools"><button id="lang" type="button" aria-label="Language">EN</button><button id="theme" type="button" data-i="theme">Mørk / lys</button><button id="helpBtn" type="button" data-i="help">Hjelp</button></div></div></header>
+<main><div class="hero"><div><div class="eyebrow" data-i="eyebrow">Ditt private bildearkiv</div><h1 data-i="headline">Orden i bildene.</h1><p class="muted" data-i="intro">Importer, sorter og eksporter. Bildene dine forlater aldri nettleseren.</p></div><div class="privacy" data-i="privacy">✓ Ingen opplasting · Ingen KI · Ingen innlogging</div></div>
+<div class="layout"><div class="stack">
+<section class="panel"><h2><span class="step">1</span><span data-i="import">Legg til bilder</span></h2><div id="drop" class="drop"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v6m-3-3 3-3 3 3"/></svg><h3 data-i="drop">Dra og slipp bilder her</h3><small data-i="or">eller velg filer fra enheten</small><div class="buttons"><button id="pick" class="primary" data-i="pick">Velg bilder</button><button id="pickDir" data-i="pickDir">Velg mappe</button></div><small>JPEG · PNG · HEIC/HEIF · WebP · TIFF · GIF · BMP · AVIF</small><input type="file" id="files" multiple accept="image/*,.heic,.heif,.tif,.tiff,.avif" hidden><input type="file" id="dir" webkitdirectory multiple hidden></div><div class="statusline"><strong id="importCount">0 bilder</strong><button id="clear" disabled data-i="clear">Tøm bilder</button></div><p class="hint" data-i="memory">Bildene holdes midlertidig i denne fanen. Ingen varig lagring; oppdatering eller lukking av fanen fjerner arbeidsøkten.</p></section>
+<section class="panel"><h2><span class="step">2</span><span data-i="rules">Velg sorteringsregler</span></h2><div class="field"><label for="structure" data-i="structure">Mappestruktur</label><select id="structure"><option value="ym" data-i="ym">År → Måned</option><option value="y" data-i="y">År</option><option value="ymd" data-i="ymd">År → Måned → Dag</option><option value="yp" data-i="yp">År → Sted</option><option value="pym" data-i="pym">Sted → År → Måned</option><option value="event" data-i="event">Hendelser (tid og GPS)</option><option value="type" data-i="type">Filformat</option><option value="flat" data-i="flat">Ingen mapper</option></select></div><div class="field"><label for="naming" data-i="naming">Navngivning av bilder</label><select id="naming"><option value="dtp" data-i="dtp">Dato + klokkeslett + sted</option><option value="dt" data-i="dt">Dato + klokkeslett</option><option value="dp" data-i="dp">Dato + sted</option><option value="d" data-i="d">Dato</option><option value="origdate" data-i="origdate">Dato + originalt filnavn</option><option value="camera" data-i="camera">Dato + kamera</option><option value="original" data-i="original">Behold originalt filnavn</option></select></div><div class="checks"><label class="check"><input type="checkbox" id="fallback" checked><span><span data-i="fallback">Bruk alternativ dato når EXIF mangler</span><small data-i="fallbackHint">Prøv dato i filnavn, deretter filens sist endret-dato.</small></span></label><label class="check"><input type="checkbox" id="uncertain" checked><span data-i="uncertain">Legg bilder med usikker dato i egen mappe</span></label><label class="check"><input type="checkbox" id="gps" checked><span><span data-i="gps">Finn nærmeste stedsnavn lokalt</span><small data-i="gpsHint">Omtrentlig stedsnavn; ellers GPS-koordinater. Ingen kartoppslag på nett.</small></span></label><label class="check"><input type="checkbox" id="near" checked><span><span data-i="near">Finn visuelt lignende bilder</span><small data-i="nearHint">Mulige treff, ikke sikre duplikater. Ingen sletting.</small></span></label></div><div class="field"><label for="duplicates" data-i="duplicates">Identiske bilder (SHA-256)</label><select id="duplicates"><option value="folder" data-i="dupFolder">Legg ekstra kopier i Duplikater</option><option value="keep" data-i="dupKeep">Behold alle i ordinære mapper</option><option value="omit" data-i="dupOmit">Utelat ekstra kopier fra ZIP</option></select></div><div id="eventFields" hidden class="two"><div class="field"><label for="hours" data-i="hours">Maks tidsgap (timer)</label><input id="hours" type="number" min="0.1" max="168" step="0.1" value="4"></div><div class="field"><label for="km" data-i="km">Maks avstand (km)</label><input id="km" type="number" min="0.1" max="500" step="0.1" value="5"></div></div><div class="rule"></div><button class="primary wide" id="analyse" disabled data-i="analyse">Analyser og sorter bilder</button><p class="hint" data-i="originalHint">Originalfiler, oppløsning og metadata endres aldri. Nye navn brukes kun i eksporten.</p></section>
+<details class="panel help" id="help"><summary data-i="helpTitle">Slik bruker du FotoSort</summary><p data-i="help1">Velg bilder eller en mappe. Velg mappestruktur og navnemal, og kjør analysen. Se over resultatene før du eksporterer.</p><p data-i="help2">EXIF er informasjon lagret i bildefilen. Bilder fra sosiale medier kan ha mistet dato og GPS. Alternativ dato er usikker og merkes i rapporten.</p><p data-i="help3">Stedsnavn er omtrentlige, fra en begrenset innebygd liste. GPS beholdes som koordinater når ingen steder er tilstrekkelig nær. Ingen nettjenester brukes.</p><p data-i="help4">Ved store samlinger deles eksporten i selvstendige ZIP-filer. Last ned hver del før du lukker fanen. Mobilnettlesere kan ha begrenset minne.</p><p data-i="help5">HEIC, TIFF og AVIF kan importeres og eksporteres uendret; metadata og miniatyrbilder avhenger av filens oppbygning og nettleserens støtte.</p></details>
+</div><div class="stack">
+<section class="panel" aria-labelledby="resultTitle"><h2 id="resultTitle"><span class="step">3</span><span data-i="results">Forhåndsvis resultat</span></h2><div id="status" role="status" aria-live="polite"></div><progress id="progress" max="100" value="0" hidden></progress><button id="cancel" hidden data-i="cancel">Avbryt</button><div id="empty" class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 4-5 5 6"/><circle cx="8" cy="7" r="1.3"/></svg><strong data-i="empty">Ingen analyserte bilder ennå</strong><p class="small" data-i="emptyHint">Resultat, mapper og nye filnavn vises her.</p></div><div id="results" hidden><div class="metrics" id="metrics"></div><div id="warnings" class="note" hidden></div><h3 data-i="tree">Mappestruktur</h3><div id="tree" class="tree"></div><h3 data-i="gallery">Bildegalleri</h3><div class="navline"><select id="filter" aria-label="Filter"><option value="all" data-i="all">Alle bilder</option><option value="duplicate" data-i="duplicate">Identiske kopier</option><option value="similar" data-i="similar">Mulige lignende</option><option value="uncertain" data-i="uncertainShort">Usikker / ukjent dato</option><option value="gps" data-i="gpsShort">Med GPS</option></select><div class="buttons"><button id="prev" aria-label="Previous">‹</button><small id="page"></small><button id="next" aria-label="Next">›</button></div></div><div id="gallery" class="gallery"></div></div></section>
+<section class="panel"><h2><span class="step">4</span><span data-i="export">Last ned sorterte bilder</span></h2><p class="muted" data-i="exportIntro">Eksporter originalbildene i valgt mappestruktur, med nye navn og full sporbarhet.</p><div class="field"><label for="partSize" data-i="partSize">Maks ønsket størrelse per ZIP-del</label><select id="partSize"><option value="100">100 MB</option><option value="250" selected>250 MB</option><option value="500">500 MB</option><option value="1000">1 GB</option></select></div><label class="check"><input type="checkbox" id="report" checked><span data-i="report">Inkluder HTML-rapport og CSV-oversikt</span></label><p class="hint" data-i="reportHint">Rapportene inneholder filnavn, dato og eventuelle GPS-data. Behandle dem som private.</p><div class="rule"></div><button id="export" class="primary wide" disabled data-i="makeZip">Generer ZIP-filer</button><div id="downloads" aria-live="polite"></div><p class="hint" data-i="zipHint">ZIP-filer opprettes lokalt uten å komprimere bildene på nytt. Ved flere deler: last ned hver del separat.</p></section>
+</div></div><div class="footer">FotoSort v1.0.0 · <span data-i="footer">Regelbasert bildeorganisering · 100 % lokal bildebehandling</span></div></main>
+<dialog id="detail"><div class="navline"><h2 data-i="details">Bildedetaljer</h2><button id="close" data-i="close">Lukk</button></div><div id="detailBody"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+const EN={local:'Local photo organization',theme:'Dark / light',help:'Help',eyebrow:'Your private photo archive',headline:'Put your photos in order.',intro:'Import, organize and export. Your photos never leave the browser.',privacy:'✓ No upload · No AI · No login',import:'Add photos',drop:'Drag and drop photos here',or:'or select files from your device',pick:'Choose photos',pickDir:'Choose folder',clear:'Clear photos',memory:'Photos are held temporarily in this tab. No persistent storage; refreshing or closing clears the working session.',rules:'Choose sorting rules',structure:'Folder structure',ym:'Year → Month',y:'Year',ymd:'Year → Month → Day',yp:'Year → Place',pym:'Place → Year → Month',event:'Events (time and GPS)',type:'File format',flat:'No folders',naming:'File naming',dtp:'Date + time + place',dt:'Date + time',dp:'Date + place',d:'Date',origdate:'Date + original filename',camera:'Date + camera',original:'Keep original filename',fallback:'Use alternative date when EXIF is missing',fallbackHint:'Try filename date, then file last-modified date.',uncertain:'Put uncertain dates in a separate folder',gps:'Find nearest place name locally',gpsHint:'Approximate place name; otherwise GPS coordinates. No online lookup.',near:'Find visually similar photos',nearHint:'Possible matches, not confirmed duplicates. No deletion.',duplicates:'Identical files (SHA-256)',dupFolder:'Put extra copies in Duplicates',dupKeep:'Keep all in regular folders',dupOmit:'Omit extra copies from ZIP',hours:'Max time gap (hours)',km:'Max distance (km)',analyse:'Analyze and sort photos',originalHint:'Original files, resolution and metadata are never changed. New names apply only to exports.',helpTitle:'How to use FotoSort',help1:'Select photos or a folder. Choose folder structure and naming, run analysis, and review before exporting.',help2:'EXIF is information stored in the photo. Social media copies may lose date and GPS. Alternative dates are uncertain and marked in the report.',help3:'Place names are approximate, from a limited embedded list. GPS coordinates are used if no place is close enough. No online services are used.',help4:'Large collections are split into independent ZIP files. Download each part before closing the tab. Mobile browsers have limited memory.',help5:'HEIC, TIFF and AVIF can be imported and exported unchanged; metadata and previews depend on file structure and browser support.',results:'Preview results',cancel:'Cancel',empty:'No analyzed photos yet',emptyHint:'Results, folders and new names appear here.',tree:'Folder structure',gallery:'Photo gallery',all:'All photos',duplicate:'Identical copies',similar:'Possible similar',uncertainShort:'Uncertain / unknown date',gpsShort:'With GPS',export:'Download organized photos',exportIntro:'Export original photos with selected folders, names and traceability.',partSize:'Desired maximum size per ZIP part',report:'Include HTML report and CSV inventory',reportHint:'Reports include filenames, dates and possible GPS data. Treat them as private.',makeZip:'Generate ZIP files',zipHint:'ZIP files are created locally without re-compressing photos. Download each part separately.',footer:'Rule-based sorting · 100% local photo processing',details:'Photo details',close:'Close'};
+const NO={};document.querySelectorAll('[data-i]').forEach(e=>NO[e.dataset.i]=e.textContent);let lang='no';const tr=(n,e)=>lang==='no'?n:e;const t=k=>(lang==='no'?NO:EN)[k]||k;
+const monthsNO=['Januar','Februar','Mars','April','Mai','Juni','Juli','August','September','Oktober','November','Desember'],monthsEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const placesRaw=`Oslo|59.9139|10.7522
+Bergen|60.3913|5.3221
+Trondheim|63.4305|10.3951
+Stavanger|58.9700|5.7331
+Kristiansand|58.1467|7.9956
+Tromsø|69.6492|18.9553
+Bodø|67.2804|14.4049
+Ålesund|62.4722|6.1495
+Molde|62.7375|7.1591
+Kristiansund|63.1103|7.7281
+Steinkjer|64.0149|11.4954
+Namsos|64.4666|11.4957
+Rørvik|64.8619|11.2373
+Stjørdal|63.4680|10.9179
+Levanger|63.7464|11.2996
+Verdal|63.7930|11.4817
+Frosta|63.5876|10.7445
+Leksvik|63.6725|10.6262
+Rissa|63.5833|9.9595
+Vanvikan|63.5533|10.2181
+Brekstad|63.6866|9.6667
+Bjugn|63.7650|9.8080
+Åfjord|63.9618|10.2236
+Osen|64.2980|10.5128
+Hitra|63.6069|8.9695
+Frøya|63.7300|8.8340
+Orkanger|63.3059|9.8530
+Melhus|63.2856|10.2781
+Klæbu|63.3000|10.4833
+Malvik|63.4333|10.7000
+Hell|63.4465|10.8993
+Selbu|63.2195|11.0395
+Tydal|63.0440|11.6500
+Støren|63.0370|10.2860
+Oppdal|62.5949|9.6912
+Røros|62.5747|11.3842
+Berkåk|62.8240|10.0110
+Meråker|63.4150|11.7430
+Snåsa|64.2457|12.3750
+Grong|64.4657|12.3140
+Leka|65.0920|11.7120
+Brønnøysund|65.4749|12.2079
+Sandnessjøen|66.0217|12.6316
+Mosjøen|65.8359|13.1908
+Mo i Rana|66.3128|14.1428
+Fauske|67.2597|15.3941
+Narvik|68.4385|17.4272
+Harstad|68.7985|16.5417
+Sortland|68.6956|15.4162
+Svolvær|68.2342|14.5683
+Leknes|68.1470|13.6115
+Reine|67.9325|13.0891
+Andenes|69.3142|16.1195
+Finnsnes|69.2297|17.9811
+Bardufoss|69.0557|18.5404
+Alta|69.9689|23.2716
+Hammerfest|70.6634|23.6821
+Honningsvåg|70.9821|25.9704
+Kirkenes|69.7271|30.0455
+Vadsø|70.0735|29.7492
+Vardø|70.3705|31.1107
+Karasjok|69.4719|25.5100
+Kautokeino|69.0125|23.0414
+Longyearbyen|78.2232|15.6267
+Sunndalsøra|62.6751|8.5515
+Surnadal|62.9730|8.7230
+Åndalsnes|62.5675|7.6870
+Geiranger|62.1015|7.2075
+Stranda|62.3096|6.9358
+Ulsteinvik|62.3431|5.8522
+Volda|62.1460|6.0710
+Ørsta|62.2020|6.1270
+Stryn|61.9045|6.7226
+Nordfjordeid|61.9068|5.9875
+Førde|61.4522|5.8572
+Florø|61.5996|5.0328
+Måløy|61.9358|5.1136
+Sogndal|61.2314|7.1003
+Lærdal|61.0980|7.4810
+Flåm|60.8608|7.1150
+Voss|60.6296|6.4147
+Norheimsund|60.3708|6.1456
+Odda|60.0691|6.5456
+Stord|59.7800|5.5000
+Haugesund|59.4136|5.2679
+Sauda|59.6500|6.3540
+Sandnes|58.8524|5.7352
+Bryne|58.7354|5.6477
+Egersund|58.4513|5.9997
+Flekkefjord|58.2970|6.6607
+Farsund|58.0940|6.8040
+Mandal|58.0274|7.4534
+Lillesand|58.2480|8.3770
+Grimstad|58.3405|8.5934
+Arendal|58.4616|8.7725
+Risør|58.7200|9.2350
+Kragerø|58.8690|9.4140
+Porsgrunn|59.1405|9.6561
+Skien|59.2096|9.6090
+Notodden|59.5599|9.2585
+Rjukan|59.8788|8.5941
+Bø|59.4127|9.0690
+Larvik|59.0533|10.0352
+Sandefjord|59.1312|10.2166
+Tønsberg|59.2675|10.4076
+Horten|59.4155|10.4853
+Holmestrand|59.4870|10.3150
+Drammen|59.7439|10.2045
+Kongsberg|59.6686|9.6502
+Hønefoss|60.1680|10.2565
+Gol|60.6990|8.9500
+Geilo|60.5333|8.2076
+Hemsedal|60.8629|8.5526
+Fagernes|60.9850|9.2320
+Beitostølen|61.2480|8.9110
+Lillehammer|61.1153|10.4662
+Gjøvik|60.7957|10.6916
+Hamar|60.7945|11.0679
+Elverum|60.8810|11.5623
+Brumunddal|60.8800|10.9450
+Moelv|60.9280|10.7040
+Otta|61.7728|9.5357
+Dombås|62.0734|9.1274
+Lom|61.8370|8.5680
+Tynset|62.2759|10.7824
+Trysil|61.3153|12.2632
+Kongsvinger|60.1890|12.0035
+Jessheim|60.1415|11.1755
+Lillestrøm|59.9559|11.0492
+Sandvika|59.8914|10.5249
+Asker|59.8330|10.4370
+Ski|59.7195|10.8358
+Drøbak|59.6633|10.6298
+Moss|59.4340|10.6577
+Fredrikstad|59.2205|10.9347
+Sarpsborg|59.2841|11.1096
+Halden|59.1226|11.3873
+Askim|59.5830|11.1620
+Stockholm|59.3293|18.0686
+Göteborg|57.7089|11.9746
+Malmö|55.6050|13.0038
+Åre|63.3990|13.0800
+Östersund|63.1792|14.6357
+Sundsvall|62.3908|17.3069
+Umeå|63.8258|20.2630
+Luleå|65.5848|22.1547
+Kiruna|67.8558|20.2253
+Uppsala|59.8586|17.6389
+Karlstad|59.3793|13.5036
+København|55.6761|12.5683
+Aarhus|56.1629|10.2039
+Aalborg|57.0488|9.9217
+Odense|55.4038|10.4024
+Helsinki|60.1699|24.9384
+Turku|60.4518|22.2666
+Tampere|61.4978|23.7610
+Rovaniemi|66.5039|25.7294
+Reykjavík|64.1466|-21.9426
+London|51.5074|-0.1278
+Edinburgh|55.9533|-3.1883
+Manchester|53.4808|-2.2426
+Dublin|53.3498|-6.2603
+Paris|48.8566|2.3522
+Nice|43.7102|7.2620
+Lyon|45.7640|4.8357
+Berlin|52.5200|13.4050
+Hamburg|53.5511|9.9937
+München|48.1351|11.5820
+Frankfurt|50.1109|8.6821
+Köln|50.9375|6.9603
+Amsterdam|52.3676|4.9041
+Brussel|50.8503|4.3517
+Zürich|47.3769|8.5417
+Genève|46.2044|6.1432
+Wien|48.2082|16.3738
+Salzburg|47.8095|13.0550
+Innsbruck|47.2692|11.4041
+Praha|50.0755|14.4378
+Warszawa|52.2297|21.0122
+Kraków|50.0647|19.9450
+Roma|41.9028|12.4964
+Milano|45.4642|9.1900
+Venezia|45.4408|12.3155
+Firenze|43.7696|11.2558
+Napoli|40.8518|14.2681
+Madrid|40.4168|-3.7038
+Barcelona|41.3851|2.1734
+Málaga|36.7213|-4.4214
+Alicante|38.3452|-0.4810
+Palma|39.5696|2.6502
+Las Palmas|28.1235|-15.4363
+Lisboa|38.7223|-9.1393
+Porto|41.1579|-8.6291
+Faro|37.0194|-7.9304
+Athen|37.9838|23.7275
+Heraklion|35.3387|25.1442
+Rhodos|36.4341|28.2176
+Chania|35.5138|24.0180
+Istanbul|41.0082|28.9784
+Antalya|36.8969|30.7133
+Dubrovnik|42.6507|18.0944
+Split|43.5081|16.4402
+Tallinn|59.4370|24.7536
+Riga|56.9496|24.1052
+Vilnius|54.6872|25.2797
+Budapest|47.4979|19.0402
+New York|40.7128|-74.0060
+Boston|42.3601|-71.0589
+Washington DC|38.9072|-77.0369
+Miami|25.7617|-80.1918
+Orlando|28.5383|-81.3792
+Chicago|41.8781|-87.6298
+Los Angeles|34.0522|-118.2437
+San Francisco|37.7749|-122.4194
+Seattle|47.6062|-122.3321
+Las Vegas|36.1699|-115.1398
+Vancouver|49.2827|-123.1207
+Toronto|43.6532|-79.3832
+Montréal|45.5019|-73.5674
+Mexico City|19.4326|-99.1332
+Rio de Janeiro|-22.9068|-43.1729
+São Paulo|-23.5505|-46.6333
+Buenos Aires|-34.6037|-58.3816
+Lima|-12.0464|-77.0428
+Santiago|-33.4489|-70.6693
+Cape Town|-33.9249|18.4241
+Johannesburg|-26.2041|28.0473
+Nairobi|-1.2921|36.8219
+Kairo|30.0444|31.2357
+Marrakech|31.6295|-7.9811
+Dubai|25.2048|55.2708
+Doha|25.2854|51.5310
+Bangkok|13.7563|100.5018
+Phuket|7.8804|98.3923
+Singapore|1.3521|103.8198
+Kuala Lumpur|3.1390|101.6869
+Tokyo|35.6762|139.6503
+Osaka|34.6937|135.5023
+Seoul|37.5665|126.9780
+Beijing|39.9042|116.4074
+Shanghai|31.2304|121.4737
+Hong Kong|22.3193|114.1694
+Delhi|28.6139|77.2090
+Mumbai|19.0760|72.8777
+Sydney|-33.8688|151.2093
+Melbourne|-37.8136|144.9631
+Perth|-31.9505|115.8605
+Auckland|-36.8509|174.7645
+Wellington|-41.2865|174.7762`;
+const places=placesRaw.split('\n').map(s=>{let [name,lat,lon]=s.split('|');return {name,lat:+lat,lon:+lon}});
+const pad=n=>String(n).padStart(2,'0'), finite=n=>typeof n==='number'&&Number.isFinite(n);
+function distance(a,b){const r=Math.PI/180,dlat=(b.lat-a.lat)*r,dlon=(b.lon-a.lon)*r;const x=Math.sin(dlat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlon/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(x)))}
+function nearest(g){let best=null,d=Infinity;for(const p of places){const x=distance(g,p);if(x<d){d=x;best=p}}return d<=12?{name:best.name,distance:d}:null}
+function coords(g){return `${g.lat.toFixed(3)}_${g.lon.toFixed(3)}`}
+function dateParts(s){if(typeof s!=='string')return null;const m=s.match(/^(\d{4})[:\-](\d{2})[:\-](\d{2})(?:[ T_](\d{2})[:\-](\d{2})[:\-](\d{2}))?/);if(!m)return null;const [y,mo,d,h,mi,se]=m.slice(1).map(x=>x===undefined?0:Number(x));if(y<1800||y>2200||mo<1||mo>12||d<1||d>31||h>23||mi>59||se>59)return null;const time=Date.UTC(y,mo-1,d,h,mi,se);const z=new Date(time);if(z.getUTCDate()!==d||z.getUTCMonth()!==mo-1)return null;return {y:String(y),m:pad(mo),d:pad(d),day:`${y}-${pad(mo)}-${pad(d)}`,clock:m[4]===undefined?'':`${pad(h)}-${pad(mi)}-${pad(se)}`,time}}
+function fromFilename(name){let m=name.match(/(?:^|\D)((?:19|20)\d{2})[-_.]?(\d{2})[-_.]?(\d{2})(?:[T _-]?(\d{2})[-_.:]?(\d{2})[-_.:]?(\d{2}))?(?=\D|$)/);return m?dateParts(`${m[1]}-${m[2]}-${m[3]}${m[4]?' '+m[4]+':'+m[5]+':'+m[6]:''}`):null}
+function fileDate(file){if(!file.lastModified)return null;let d=new Date(file.lastModified);return dateParts(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`)}
+function readTIFF(bytes,start=0,end=bytes.length){let out={};const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);if(start+8>end)return out;const le=v.getUint16(start)===0x4949;if(!le&&v.getUint16(start)!==0x4d4d)return out;const u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);if(u16(start+2)!==42)return out;const sizes={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};const visited=new Set();
+ function ifd(off,kind){let p=start+off;if(off<8||p+2>end||visited.has(p))return;visited.add(p);let count=u16(p);if(count>5000||p+2+count*12>end)return;const tags={};for(let i=0;i<count;i++){let e=p+2+i*12,tag=u16(e),type=u16(e+2),n=u32(e+4),size=sizes[type];if(!size||!n||n>1000000)continue;let len=n*size,q=len<=4?e+8:start+u32(e+8);if(q<start||q+len>end)continue;if(type===2){tags[tag]=new TextDecoder('utf-8').decode(bytes.subarray(q,q+Math.min(n,1024))).replace(/\0.*$/s,'').trim();continue}if(n>16)continue;let a=[];for(let j=0;j<n;j++){let x=q+j*size;if(type===1||type===7)a.push(bytes[x]);else if(type===3)a.push(u16(x));else if(type===4)a.push(u32(x));else if(type===9)a.push(v.getInt32(x,le));else if(type===5||type===10){let a1=type===5?u32(x):v.getInt32(x,le),b1=type===5?u32(x+4):v.getInt32(x+4,le);a.push(b1?a1/b1:NaN)}}tags[tag]=n===1?a[0]:a}
+ if(kind==='root'){out.make=tags[271]||'';out.model=tags[272]||'';out.modified=tags[306];out.width=tags[256];out.height=tags[257];out.orientation=tags[274];if(finite(tags[34665]))ifd(tags[34665],'exif');if(finite(tags[34853]))ifd(tags[34853],'gps')}
+ if(kind==='exif'){out.original=tags[36867];out.digitized=tags[36868];out.offset=tags[36881]||tags[36880];out.width=tags[40962]||out.width;out.height=tags[40963]||out.height}
+ if(kind==='gps'){let a=tags[2],b=tags[4];if(Array.isArray(a)&&Array.isArray(b)&&a.length===3&&b.length===3&&a.every(finite)&&b.every(finite)&&/^[NS]$/.test(tags[1])&&/^[EW]$/.test(tags[3])){let lat=(a[0]+a[1]/60+a[2]/3600)*(tags[1]==='S'?-1:1),lon=(b[0]+b[1]/60+b[2]/3600)*(tags[3]==='W'?-1:1);if(Math.abs(lat)<=90&&Math.abs(lon)<=180)out.gps={lat,lon}}}}
+ try{ifd(u32(start+4),'root')}catch{}return out}
+const ascii=(b,p,n)=>String.fromCharCode(...b.subarray(p,p+n));
+function exifBytes(b){const v=new DataView(b.buffer,b.byteOffset,b.byteLength),n=b.length;const parse=(p,end)=>readTIFF(b,p,end);if(n<8)return{};try{if(b[0]===0xff&&b[1]===0xd8){let p=2;while(p+4<n){if(b[p++]!==255)break;while(b[p]===255)p++;let m=b[p++];if(m===0xda||m===0xd9)break;if(m===0x01||(m>=0xd0&&m<=0xd7))continue;let l=v.getUint16(p);if(l<2||p+l>n)break;if(m===0xe1&&ascii(b,p+2,6)==='Exif\0\0')return parse(p+8,p+l);p+=l}return{}}
+ if(ascii(b,0,2)==='II'||ascii(b,0,2)==='MM')return parse(0,n);
+ if(b[0]===137&&ascii(b,1,3)==='PNG'){for(let p=8;p+12<=n;){const l=v.getUint32(p),tag=ascii(b,p+4,4);if(l>n-p-12)break;if(tag==='eXIf')return parse(p+8,p+8+l);p+=12+l}return{}}
+ if(ascii(b,0,4)==='RIFF'&&ascii(b,8,4)==='WEBP'){for(let p=12;p+8<=n;){const l=v.getUint32(p+4,true),tag=ascii(b,p,4);if(l>n-p-8)break;if(tag==='EXIF'){let q=p+8;return parse(q+(ascii(b,q,6)==='Exif\0\0'?6:0),q+l)}p+=8+l+(l%2)}return{}}
+ // HEIF/AVIF: common EXIF item payload. Validate TIFF header before using it.
+ if(ascii(b,4,4)==='ftyp'){for(let p=8;p+12<n;p++){if((b[p]===73&&b[p+1]===73&&b[p+2]===42&&b[p+3]===0)||(b[p]===77&&b[p+1]===77&&b[p+2]===0&&b[p+3]===42)){const x=parse(p,n);if(x.original||x.digitized||x.gps||x.model)return x}}}
+ }catch{}return{}}
+async function getExif(f){const max=8*1024*1024,b=new Uint8Array(await f.slice(0,max).arrayBuffer());let out=exifBytes(b);if(!Object.keys(out).length&&f.size>max&&/\.(heic|heif|avif|png|webp|tiff?)$/i.test(f.name)&&f.size<=64*1024*1024)out=exifBytes(new Uint8Array(await f.arrayBuffer()));return out}
+function chooseDate(r,opt){const x=r.exif;let d=dateParts(x.original);if(d)return {...d,source:'exif'};if(opt.fallback){for(const [v,s] of [[dateParts(x.digitized),'digitized'],[dateParts(x.modified),'exifModified'],[fromFilename(r.file.name),'filename'],[fileDate(r.file),'modified']])if(v)return {...v,source:s}}return null}
+function safe(s){return String(s||'').normalize('NFC').replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g,'_').replace(/\s+/g,'_').replace(/^[. ]+|[. ]+$/g,'').slice(0,110)||'Ukjent'}
+function ext(f){return (f.name.match(/\.([^.]+)$/)?.[1]||f.type.split('/')[1]||'img').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10)||'img'}
+function base(f){return f.name.replace(/\.[^.]+$/,'')}
+function sourceLabel(s){return ({exif:tr('EXIF opptaksdato','EXIF capture date'),digitized:tr('EXIF digitalisert (usikker)','EXIF digitized (uncertain)'),exifModified:tr('EXIF endret (usikker)','EXIF modified (uncertain)'),filename:tr('Filnavn (usikker)','Filename (uncertain)'),modified:tr('Sist endret (usikker)','Last modified (uncertain)')})[s]||tr('Ukjent','Unknown')}
+function formatSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'}
+function cameraName(x){return x.model&&x.make&&!x.model.toLowerCase().startsWith(x.make.toLowerCase())?x.make+' '+x.model:x.model||x.make||''}
+const SHA_K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+async function shaFallback(f){const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),w=new Uint32Array(64),rot=(a,n)=>(a>>>n)|(a<<(32-n));function block(v,p){for(let i=0;i<16;i++)w[i]=v.getUint32(p+4*i);for(let i=16;i<64;i++){let a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(rot(a,7)^rot(a,18)^(a>>>3))+w[i-7]+(rot(b,17)^rot(b,19)^(b>>>10)))>>>0}let [a,b,c,d,e,f,g,j]=h;for(let i=0;i<64;i++){let t1=(j+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0,t2=((rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c)))>>>0;j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}for(const [i,x] of [a,b,c,d,e,f,g,j].entries())h[i]=(h[i]+x)>>>0}const chunk=1024*1024;let full=Math.floor(f.size/64)*64;for(let p=0;p<full;p+=chunk){checkCancel();let v=new DataView(await f.slice(p,Math.min(p+chunk,full)).arrayBuffer());for(let k=0;k<v.byteLength;k+=64)block(v,k);await yieldUI()}let last=new Uint8Array(await f.slice(full).arrayBuffer()),tail=new Uint8Array(last.length<56?64:128);tail.set(last);tail[last.length]=128;let v=new DataView(tail.buffer),bits=BigInt(f.size)*8n;v.setUint32(tail.length-8,Number(bits>>32n));v.setUint32(tail.length-4,Number(bits&0xffffffffn));for(let p=0;p<tail.length;p+=64)block(v,p);return Array.from(h,x=>x.toString(16).padStart(8,'0')).join('')}
+async function sha(f){if(globalThis.crypto?.subtle&&f.size<=64*1024*1024){const a=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());return Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('')}return shaFallback(f)}
+async function imageInfo(f,wantHash){let bitmap=null,url=null;try{if(typeof createImageBitmap==='function'){try{bitmap=await createImageBitmap(f)}catch{}}if(!bitmap){url=URL.createObjectURL(f);bitmap=await new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url})}let width=bitmap.naturalWidth||bitmap.width,height=bitmap.naturalHeight||bitmap.height;let hash=null;if(wantHash){let c=document.createElement('canvas');c.width=9;c.height=8;let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0,9,8);let d=ctx.getImageData(0,0,9,8).data;const l=i=>d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;let a=0n;for(let y=0;y<8;y++)for(let x=0;x<8;x++)a=(a<<1n)|(l(y*9+x)>l(y*9+x+1)?1n:0n);hash=a}return {hash,preview:true,width,height,ratio:width/height}}catch{return {hash:null,preview:false}}finally{if(bitmap?.close)bitmap.close();if(url)URL.revokeObjectURL(url)}}
+function hamming(a,b){let n=a^b,c=0;while(n){n&=n-1n;c++}return c}
+function nearGroups(rows){const index=new Map();let groups=0;for(const r of rows){if(r.visual===null||r.visual===undefined||r.duplicateOf)continue;const candidates=new Set();for(let k=0;k<9;k++){let bits=k===8?8n:7n,shift=BigInt(k*7),key=k+':'+((r.visual>>shift)&((1n<<bits)-1n));for(const p of index.get(key)||[])candidates.add(p)}let match=null;for(const p of candidates){if(Math.abs(Math.log((p.ratio||1)/(r.ratio||1)))>.25)continue;if(hamming(r.visual,p.visual)<=6){match=p;break}}if(match){if(!match.similar)match.similar=++groups;r.similar=match.similar}for(let k=0;k<9;k++){let bits=k===8?8n:7n,key=k+':'+((r.visual>>BigInt(k*7))&((1n<<bits)-1n));if(!index.has(key))index.set(key,[]);const bucket=index.get(key);if(bucket.length<1000)bucket.push(r)}}return groups}
+let files=[],rows=[],plan=[],busy=false,cancelled=false,page=0,thumbUrls=[],downloadUrls=[],analysisOptions=null,exportParts=[];
+const allowed=/\.(jpe?g|png|heic|heif|webp|tiff?|gif|bmp|avif|ico|dng|cr2|nef|arw)$/i;
+function opts(){return {structure:$('structure').value,naming:$('naming').value,fallback:$('fallback').checked,uncertain:$('uncertain').checked,gps:$('gps').checked,near:$('near').checked,duplicates:$('duplicates').value,hours:Math.max(.1,Math.min(168,Number($('hours').value)||4)),km:Math.max(.1,Math.min(500,Number($('km').value)||5))}}
+function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
+function progress(n){$('progress').value=n}
+function setBusy(v){busy=v;for(const id of ['pick','pickDir','clear','analyse','export','structure','naming','fallback','uncertain','gps','near','duplicates','hours','km','partSize','report','lang'])$(id).disabled=v;$('progress').hidden=!v;$('cancel').hidden=!v;$('cancel').disabled=false;if(!v){$('clear').disabled=!files.length;$('analyse').disabled=!files.length;$('export').disabled=!plan.some(r=>r.path)}}
+function checkCancel(){if(cancelled)throw new Error('CANCELLED')}
+function yieldUI(){return new Promise(r=>setTimeout(r,0))}
+function refreshCount(){$('importCount').textContent=`${files.length} ${tr('bilder','photos')} · ${formatSize(files.reduce((n,f)=>n+f.size,0))}`;$('clear').disabled=busy||!files.length;$('analyse').disabled=busy||!files.length}
+function releaseThumbs(){for(const u of thumbUrls)URL.revokeObjectURL(u);thumbUrls=[]}
+function clearDownloads(){for(const u of downloadUrls)URL.revokeObjectURL(u);downloadUrls=[];exportParts=[];$('downloads').replaceChildren()}
+function invalidate(){rows=[];plan=[];analysisOptions=null;page=0;releaseThumbs();clearDownloads();$('results').hidden=true;$('empty').hidden=false;$('export').disabled=true;status(files.length?tr('Klar til analyse.','Ready to analyze.'):'')}
+function addFiles(incoming){if(busy)return;let add=Array.from(incoming).filter(f=>! /\.svgz?$/i.test(f.name)&&(allowed.test(f.name)||/^image\/(?!svg)/i.test(f.type)));let ignored=incoming.length-add.length;if(add.length){files.push(...add);invalidate();refreshCount();}if(ignored)status(tr(`${ignored} filer ble hoppet over (ikke støttet bildeformat).`,`${ignored} files skipped (unsupported image format).`));}
+function sanitize(s){let x=safe(s);if(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(x))x='_'+x;return x}
+function placeName(r,o){if(!r.exif.gps)return '';return o.gps&&r.place?r.place.name:coords(r.exif.gps)}
+function monthFolder(d){return `${d.m} - ${((lang==='no'?monthsNO:monthsEN)[+d.m-1])}`}
+function makePlan(input,o){const list=input.map(r=>({...r,date:chooseDate(r,o)}));list.sort((a,b)=>(a.date?.time??Infinity)-(b.date?.time??Infinity)||a.file.name.localeCompare(b.file.name)||a.id-b.id);let event=0,prev=null,eventName='',anchor=null;const counts=new Set();for(const r of list){const d=r.date,place=placeName(r,o),unknown=tr('Ukjent dato','Unknown date'),noPlace=tr('Ukjent sted','Unknown place'),uncertain=d&&d.source!=='exif';let folder=[];if(o.structure==='type')folder=[ext(r.file).toUpperCase()];else if(o.structure==='flat')folder=[];else if(!d)folder=[unknown];else if(o.structure==='y')folder=[d.y];else if(o.structure==='ym')folder=[d.y,monthFolder(d)];else if(o.structure==='ymd')folder=[d.y,monthFolder(d),d.d];else if(o.structure==='yp')folder=[d.y,place||noPlace];else if(o.structure==='pym')folder=[place||noPlace,d.y,monthFolder(d)];else if(o.structure==='event'){
+ const g=r.exif.gps;let reset=!prev||d.time-prev.date.time>o.hours*3600000||Boolean(g)!==Boolean(prev?.exif.gps)||(g&&anchor&&distance(g,anchor)>o.km)||d.time-(prev?.date.time??d.time)<0;
+ if(reset){event++;anchor=g||null;eventName=`${d.day}${place?' - '+place:''} - ${tr('Hendelse','Event')}_${String(event).padStart(3,'0')}`}folder=[eventName];prev=r}
+ if(!d&&o.uncertain&&o.structure!=='flat'&&folder[0]!==unknown)folder.unshift(unknown);if(uncertain&&o.uncertain)folder.unshift(tr('Usikker dato','Uncertain date'));if(!d&&o.uncertain&&o.structure==='flat')folder=[unknown];
+ if(r.duplicateOf&&o.duplicates==='folder')folder.unshift(tr('Duplikater','Duplicates'));if(r.duplicateOf&&o.duplicates==='omit'){r.path=null;r.placeLabel=place;continue}
+ let parts=[];if(o.naming==='original')parts=[base(r.file)];else{parts=[d?.day||tr('Ukjent_dato','Unknown_date')];if(['dt','dtp'].includes(o.naming)&&d?.clock)parts.push(d.clock);if(['dp','dtp'].includes(o.naming)&&place)parts.push(place);if(o.naming==='origdate')parts.push(base(r.file));if(o.naming==='camera'&&cameraName(r.exif))parts.push(cameraName(r.exif));}
+ let prefix=folder.map(sanitize).join('/');let stem=sanitize(parts.join('_')),suffix=ext(r.file),name=stem+'.'+suffix,path=(prefix?prefix+'/':'')+name;let i=1;while(counts.has(path.toLowerCase())||['sorteringsrapport.html','sorteringsoversikt.csv','sorting-report.html','sorting-inventory.csv'].includes(path.toLowerCase())){name=stem+'_'+String(i++).padStart(3,'0')+'.'+suffix;path=(prefix?prefix+'/':'')+name}counts.add(path.toLowerCase());r.path=path;r.newName=name;r.placeLabel=place}return list}
+async function analyze(){if(busy||!files.length)return;invalidate();setBusy(true);cancelled=false;progress(0);let o=opts(),seen=new Map(),temp=[];try{for(let i=0;i<files.length;i++){checkCancel();const file=files[i];status(tr(`Analyserer ${i+1} av ${files.length}: ${file.name}`,`Analyzing ${i+1} of ${files.length}: ${file.name}`));let r={id:i+1,file,exif:{},hash:null,duplicateOf:null,visual:null,similar:null,issues:[]};try{r.exif=await getExif(file)}catch{r.issues.push('metadata')};if(r.exif.gps)r.place=nearest(r.exif.gps);checkCancel();try{r.hash=await sha(file);if(r.hash){if(seen.has(r.hash))r.duplicateOf=seen.get(r.hash);else seen.set(r.hash,r.id)}else r.issues.push('hash')}catch{r.issues.push('hash')};checkCancel();let info=await imageInfo(file,o.near&&!r.duplicateOf);r.visual=info.hash;r.preview=info.preview;r.ratio=info.ratio;r.width=r.exif.width||info.width;r.height=r.exif.height||info.height;if(!r.preview)r.issues.push('preview');temp.push(r);progress((i+1)/files.length*90);await yieldUI()}
+ checkCancel();if(o.near){status(tr('Sammenligner visuelt lignende bilder…','Comparing visually similar photos…'));nearGroups(temp);await yieldUI()}checkCancel();rows=temp;analysisOptions=o;plan=makePlan(rows,o);progress(100);status(tr('Analysen er ferdig. Kontroller resultatet før eksport.','Analysis complete. Review the results before export.'));renderResults();if(o.duplicates==='omit'&&plan.some(r=>!r.path))status(tr('Identiske ekstra kopier utelates fra ZIP. Originalfilene berøres ikke.','Extra identical copies will be omitted from ZIP. Original files are untouched.'))}catch(e){invalidate();status(e.message==='CANCELLED'?tr('Analysen ble avbrutt.','Analysis cancelled.'):tr('Analysen feilet: ','Analysis failed: ')+e.message,true)}finally{setBusy(false)}}
+function metric(n,label){let d=el('div',undefined,'metric');d.append(el('strong',String(n)),el('small',label));return d}
+function buildTree(list){let root={dirs:new Map(),files:[]};for(const r of list){if(!r.path)continue;const p=r.path.split('/');let node=root;for(const part of p.slice(0,-1)){if(!node.dirs.has(part))node.dirs.set(part,{dirs:new Map(),files:[]});node=node.dirs.get(part)}node.files.push(p.at(-1))}return root}
+function nodeCount(n){return n.files.length+[...n.dirs.values()].reduce((s,v)=>s+nodeCount(v),0)}
+function renderTree(n,container,depth=0){let entries=[...n.dirs.entries()].sort((a,b)=>a[0].localeCompare(b[0]));for(const [name,child] of entries){const d=el('details');d.open=depth===0&&entries.length<=8;const s=el('summary','📁 '+name+' ('+nodeCount(child)+')');d.append(s);const inside=el('div');inside.style.paddingLeft='14px';d.append(inside);let loaded=false;const load=()=>{if(!loaded){loaded=true;renderTree(child,inside,depth+1)}};d.addEventListener('toggle',()=>{if(d.open)load()});if(d.open)load();container.append(d)}for(const f of n.files.slice(0,15))container.append(el('div','• '+f,'file'));if(n.files.length>15)container.append(el('div',tr(`… og ${n.files.length-15} flere bilder`,`… and ${n.files.length-15} more photos`),'file'))}
+function renderResults(){const total=plan.length,dups=plan.filter(r=>r.duplicateOf).length,similar=plan.filter(r=>r.similar).length,loc=plan.filter(r=>r.exif.gps).length,unc=plan.filter(r=>!r.date||r.date.source!=='exif').length; $('metrics').replaceChildren(metric(total,tr('Analysert','Analyzed')),metric(total-dups,tr('Ikke identiske kopier','Not identical copies')),metric(dups,tr('Identiske kopier','Identical copies')),metric(loc,tr('Med GPS','With GPS')),metric(unc,tr('Usikker / ukjent dato','Uncertain / unknown date')),metric(similar,tr('Mulige lignende','Possible similar')));let notices=[];let noHash=plan.filter(r=>r.issues.includes('hash')).length,noPreview=plan.filter(r=>!r.preview).length;if(noHash)notices.push(tr(`${noHash} bilder kunne ikke hash-sjekkes (store filer eller nettleserbegrensning).`,`${noHash} photos could not be hashed (large files or browser limitation).`));if(noPreview)notices.push(tr(`${noPreview} bilder kan ikke forhåndsvises, men eksporteres uendret.`,`${noPreview} photos cannot be previewed but are exported unchanged.`));if(plan.some(r=>!r.path))notices.push(tr(`${plan.filter(r=>!r.path).length} ekstra identiske kopier utelates fra eksport.`,`${plan.filter(r=>!r.path).length} extra identical copies omitted from export.`));$('warnings').hidden=!notices.length;$('warnings').textContent=notices.join(' ');$('tree').replaceChildren();renderTree(buildTree(plan),$('tree'));$('results').hidden=false;$('empty').hidden=true;renderGallery()}
+function filtered(){const f=$('filter').value;return plan.filter(r=>f==='all'||(f==='duplicate'&&r.duplicateOf)||(f==='similar'&&r.similar)||(f==='uncertain'&&(!r.date||r.date.source!=='exif'))||(f==='gps'&&r.exif.gps))}
+function renderGallery(){releaseThumbs();let data=filtered(),per=18,pages=Math.max(1,Math.ceil(data.length/per));page=Math.max(0,Math.min(page,pages-1));$('page').textContent=`${page+1}/${pages} · ${data.length}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;$('gallery').replaceChildren();for(const r of data.slice(page*per,(page+1)*per)){const b=el('button',undefined,'tile');b.type='button';let image=el('div',tr('Ingen visning','No preview'),'thumb');if(r.preview){let url=URL.createObjectURL(r.file);thumbUrls.push(url);image=el('img',undefined,'thumb');image.src=url;image.alt=r.file.name;image.loading='lazy';image.onerror=()=>image.replaceWith(el('div',tr('Ingen visning','No preview'),'thumb'))}let d=el('div',undefined,'desc');let name=el('strong',r.newName||r.file.name);name.title=r.newName||r.file.name;d.append(name,el('div',r.date?.day||tr('Ukjent dato','Unknown date')),el('div',r.placeLabel||tr('Uten sted','No place')));if(r.duplicateOf)d.append(el('span',tr('Identisk kopi','Identical copy'),'tag'));else if(r.similar)d.append(el('span',tr('Mulig lignende','Possible similar'),'tag'));if(!r.path)d.append(el('span',tr('Utelatt','Omitted'),'tag'));b.append(image,d);b.addEventListener('click',()=>showDetail(r));$('gallery').append(b)}if(!data.length)$('gallery').append(el('p',tr('Ingen treff.','No matches.'),'muted'))}
+let detailUrl=null;function showDetail(r){if(detailUrl)URL.revokeObjectURL(detailUrl);const body=$('detailBody');body.replaceChildren();if(r.preview){const im=el('img');detailUrl=URL.createObjectURL(r.file);im.src=detailUrl;im.alt=r.file.name;body.append(im)}let pairs=[[tr('Originalfil','Original file'),r.file.name],[tr('Eksportsti','Export path'),r.path||tr('Utelatt','Omitted')],[tr('Dato','Date'),r.date?`${r.date.day} ${r.date.clock}`:'—'],[tr('Datokilde','Date source'),sourceLabel(r.date?.source)],[tr('GPS','GPS'),r.exif.gps?`${r.exif.gps.lat.toFixed(6)}, ${r.exif.gps.lon.toFixed(6)}`:'—'],[tr('Sted','Place'),r.place?`${r.place.name} (${r.place.distance.toFixed(1)} km ${tr('fra sentrum','from center')})`:'—'],[tr('Kamera','Camera'),cameraName(r.exif)||'—'],[tr('Størrelse','Size'),formatSize(r.file.size)],[tr('Oppløsning','Resolution'),r.width&&r.height?`${r.width} × ${r.height}`:'—'],[tr('Identisk med ID','Identical to ID'),r.duplicateOf||'—'],[tr('Mulig likhetsgruppe','Possible similarity group'),r.similar||'—'],['SHA-256',r.hash||'—']];let dl=el('dl');for(let [k,v] of pairs)dl.append(el('dt',k),el('dd',String(v)));body.append(dl);$('detail').showModal()}
+$('detail').addEventListener('close',()=>{if(detailUrl)URL.revokeObjectURL(detailUrl);detailUrl=null;$('detailBody').replaceChildren()});$('close').onclick=()=>$('detail').close();
+const enc=new TextEncoder(),crcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcTable[n]=c>>>0}
+async function crcBlob(blob){let c=0xffffffff;for(let p=0;p<blob.size;p+=1024*1024){checkCancel();const a=new Uint8Array(await blob.slice(p,p+1024*1024).arrayBuffer());for(const b of a)c=crcTable[(c^b)&255]^(c>>>8)}return (c^0xffffffff)>>>0}
+function dosDate(d){let z=d?new Date(d.time):new Date();let y=Math.max(1980,Math.min(2107,z.getUTCFullYear()));return {date:((y-1980)<<9)|((z.getUTCMonth()+1)<<5)|z.getUTCDate(),time:(z.getUTCHours()<<11)|(z.getUTCMinutes()<<5)|(z.getUTCSeconds()>>1)}}
+function struct(n,fn){let a=new Uint8Array(n),v=new DataView(a.buffer);fn((p,x)=>v.setUint16(p,x,true),(p,x)=>v.setUint32(p,x,true));return a}
+async function zipStore(entries,onProgress){let chunks=[],central=[],offset=0,cdsize=0;const LIMIT=0xffffffff;if(entries.length>=65535)throw Error('ZIP32: too many files');for(let i=0;i<entries.length;i++){checkCancel();let e=entries[i],name=enc.encode(e.path),size=e.blob.size;if(size>=LIMIT||offset+size+name.length+30>=LIMIT)throw Error('ZIP32: file or archive exceeds 4 GB');const crc=await crcBlob(e.blob),dt=dosDate(e.date),flags=0x800;let local=struct(30,(w,d)=>{d(0,0x04034b50);w(4,20);w(6,flags);w(10,dt.time);w(12,dt.date);d(14,crc);d(18,size);d(22,size);w(26,name.length)});let header=struct(46,(w,d)=>{d(0,0x02014b50);w(4,20);w(6,20);w(8,flags);w(12,dt.time);w(14,dt.date);d(16,crc);d(20,size);d(24,size);w(28,name.length);d(42,offset)});chunks.push(local,name,e.blob);central.push(header,name);cdsize+=header.length+name.length;offset+=local.length+name.length+size;onProgress?.(i+1,entries.length);if(i%10===0)await yieldUI()}if(offset+cdsize+22>=LIMIT)throw Error('ZIP32: archive exceeds 4 GB');let end=struct(22,(w,d)=>{d(0,0x06054b50);w(8,entries.length);w(10,entries.length);d(12,cdsize);d(16,offset)});return new Blob([...chunks,...central,end],{type:'application/zip'})}
+const csvCell=x=>{let s=String(x??'');if(typeof x!=='number'&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function reportEntries(part,index,total){const inc=index===0?[...part,...plan.filter(r=>!r.path)]:part;const headings=lang==='no'?['ID','Originalfil','Originalmappe','Ny filsti','Dato','Klokkeslett','Datokilde','GPS breddegrad','GPS lengdegrad','Omtrentlig sted','Avstand fra stedsentrum km','Kamera','Byte','Bredde','Høyde','SHA-256','Identisk med ID','Mulig likhetsgruppe','Status']:['ID','Original filename','Original folder','New path','Date','Time','Date source','GPS latitude','GPS longitude','Approximate place','Distance to place center km','Camera','Bytes','Width','Height','SHA-256','Identical to ID','Possible similarity group','Status'];
+ const data=inc.map(r=>[r.id,r.file.name,r.file.webkitRelativePath?.split('/').slice(0,-1).join('/')||'',r.path||'',r.date?.day||'',r.date?.clock||'',sourceLabel(r.date?.source),r.exif.gps?.lat??'',r.exif.gps?.lon??'',r.placeLabel||'',analysisOptions.gps&&r.place?r.place.distance.toFixed(2):'',cameraName(r.exif),r.file.size,r.width||'',r.height||'',r.hash||'',r.duplicateOf||'',r.similar||'',r.path?tr('Eksportert','Exported'):tr('Utelatt identisk kopi','Omitted identical copy')]);
+ const csv='\ufeff'+[headings,...data].map(a=>a.map(csvCell).join(';')).join('\r\n');const title=tr('FotoSort – sorteringsrapport','FotoSort – sorting report');const summary=[[tr('Analysert totalt','Total analyzed'),plan.length],[tr('Eksportert totalt','Total exported'),plan.filter(r=>r.path).length],[tr('Identiske kopier','Identical copies'),plan.filter(r=>r.duplicateOf).length],[tr('Med GPS','With GPS'),plan.filter(r=>r.exif.gps).length],[tr('Usikker eller ukjent dato','Uncertain or unknown date'),plan.filter(r=>!r.date||r.date.source!=='exif').length],[tr('Mulige lignende','Possible similar'),plan.filter(r=>r.similar).length],[tr('Bilder i denne ZIP-delen','Photos in this ZIP part'),part.length]];const html=`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(title)}</title><style>body{font:15px system-ui;margin:24px;color:#18323e}table{border-collapse:collapse;font-size:12px}td,th{border:1px solid #d6e0e4;padding:7px;text-align:left;overflow-wrap:anywhere;max-width:380px}th{background:#e4f2ed}h1{color:#126b62}.wrap{overflow:auto}</style><h1>${esc(title)}</h1><p>v1.0.0 · ${tr('Del','Part')} ${index+1}/${total} · ${esc(new Date().toISOString())}</p><p>${esc(tr('Originalfiler er ikke endret. Stedsnavn er omtrentlige. Alternative datoer er usikre. Visuell likhet er kun et forslag.','Original files are unchanged. Place names are approximate. Alternative dates are uncertain. Visual similarity is only a suggestion.'))}</p><table>${summary.map(x=>'<tr>'+x.map(y=>'<td>'+esc(y)+'</td>').join('')+'</tr>').join('')}</table><h2>${tr('Filoversikt','File inventory')}</h2><div class="wrap"><table><thead><tr>${headings.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${data.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div></html>`;return [{path:tr('Sorteringsoversikt.csv','Sorting-inventory.csv'),blob:new Blob([csv],{type:'text/csv;charset=utf-8'})},{path:tr('Sorteringsrapport.html','Sorting-report.html'),blob:new Blob([html],{type:'text/html;charset=utf-8'})}]}
+function partition(list,target){let result=[],part=[],bytes=0;for(const r of list){const n=r.file.size+enc.encode(r.path).length*2+100;if(r.file.size>=0xffffffff-1000000)throw Error(tr('En enkeltfil er for stor for ZIP32: ','A file is too large for ZIP32: ')+r.file.name);if(part.length&&(bytes+n>target||part.length>=30000)){result.push(part);part=[];bytes=0}part.push(r);bytes+=n}if(part.length)result.push(part);return result}
+function renderDownloads(){const root=$('downloads');root.replaceChildren();exportParts.forEach((part,i)=>{const row=el('div',undefined,'exportrow');const left=el('div');left.append(el('strong',`FotoSort${exportParts.length>1?'_'+String(i+1).padStart(2,'0'):''}.zip`),el('div',`${part.items.length} ${tr('bilder','photos')} · ${formatSize(part.items.reduce((s,r)=>s+r.file.size,0))}`,'small muted'));row.append(left);if(part.url){const a=el('a',tr('Last ned ZIP','Download ZIP'));a.href=part.url;a.download=part.name;row.append(a);const free=el('button',tr('Frigjør','Release'));free.type='button';free.onclick=()=>{URL.revokeObjectURL(part.url);downloadUrls=downloadUrls.filter(u=>u!==part.url);part.url=null;renderDownloads()};row.append(free)}else{const b=el('button',tr('Generer del','Generate part'));b.disabled=busy;b.onclick=()=>generatePart(i);row.append(b)}root.append(row)})}
+async function generatePart(i){if(busy||!exportParts[i])return;let part=exportParts[i];if(part.url)return;cancelled=false;setBusy(true);progress(0);renderDownloads();try{let entries=part.items.map(r=>({path:r.path,blob:r.file,date:r.date}));if($('report').checked)entries.push(...reportEntries(part.items,i,exportParts.length));let zip=await zipStore(entries,(n,t)=>{progress(n/t*100);status(tr(`Bygger ZIP ${i+1}/${exportParts.length}: ${n}/${t}`,`Building ZIP ${i+1}/${exportParts.length}: ${n}/${t}`))});checkCancel();part.url=URL.createObjectURL(zip);downloadUrls.push(part.url);part.name=`FotoSort${exportParts.length>1?'_'+String(i+1).padStart(2,'0'):''}.zip`;status(tr('ZIP-delen er klar. Trykk Last ned ZIP.','ZIP part is ready. Click Download ZIP.'))}catch(e){status(e.message==='CANCELLED'?tr('Eksport avbrutt.','Export cancelled.'):tr('ZIP-feil: ','ZIP error: ')+e.message,true)}finally{setBusy(false);renderDownloads()}}
+async function prepareExport(){if(busy||!plan.some(r=>r.path))return;clearDownloads();try{let pieces=partition(plan.filter(r=>r.path),Number($('partSize').value)*1024*1024);exportParts=pieces.map(items=>({items,url:null,name:null}));renderDownloads();await generatePart(0)}catch(e){status(e.message,true)}}
+$('pick').onclick=()=>$('files').click();$('pickDir').onclick=()=>$('dir').click();for(let id of ['files','dir'])$(id).onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');for(let name of ['dragenter','dragover'])drop.addEventListener(name,e=>{e.preventDefault();if(!busy)drop.classList.add('drag')});for(let name of ['dragleave','drop'])drop.addEventListener(name,e=>{e.preventDefault();drop.classList.remove('drag')});
+async function getEntryFiles(entry){if(entry.isFile)return new Promise(resolve=>entry.file(f=>resolve([f]),()=>resolve([])));if(entry.isDirectory){let reader=entry.createReader(),all=[];while(true){let batch=await new Promise(resolve=>reader.readEntries(resolve,()=>resolve([])));if(!batch.length)break;for(const child of batch)all.push(...await getEntryFiles(child))}return all}return []}
+drop.addEventListener('drop',async e=>{if(busy)return;let items=Array.from(e.dataTransfer.items||[]),entries=items.map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fallback=Array.from(e.dataTransfer.files);if(entries.some(x=>x.isDirectory)){let all=[];for(const entry of entries)all.push(...await getEntryFiles(entry));addFiles(all)}else addFiles(fallback)});
+$('clear').onclick=()=>{if(busy)return;files=[];invalidate();refreshCount();$('filter').value='all'};$('analyse').onclick=analyze;$('cancel').onclick=()=>{cancelled=true;$('cancel').disabled=true;status(tr('Avbryter…','Cancelling…'))};$('export').onclick=prepareExport;for(let id of ['structure','naming','fallback','uncertain','gps','near','duplicates','hours','km'])$(id).addEventListener('change',()=>{$('eventFields').hidden=$('structure').value!=='event';if(!busy)invalidate()});for(let id of ['report','partSize'])$(id).addEventListener('change',clearDownloads);
+$('filter').onchange=()=>{page=0;renderGallery()};$('prev').onclick=()=>{page--;renderGallery()};$('next').onclick=()=>{page++;renderGallery()};$('theme').onclick=()=>{let dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'light':'dark'};if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';$('helpBtn').onclick=()=>{$('help').open=true;$('help').scrollIntoView({behavior:'smooth',block:'center'})};$('lang').onclick=()=>{lang=lang==='no'?'en':'no';document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('lang').textContent=lang==='no'?'EN':'NO';refreshCount();clearDownloads();if(rows.length){plan=makePlan(rows,analysisOptions);renderResults();status(tr('Analysen er ferdig.','Analysis complete.'))}else status(files.length?tr('Klar til analyse.','Ready to analyze.'):'')};
+refreshCount();
+</script></body></html>
